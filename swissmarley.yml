@@ -1,0 +1,10 @@
+# Swissmarley Store listing (https://swissmarley-store.vercel.app). Every key is optional.
+name: Replay
+tagline: Save YouTube videos to playlists and keep listening in the background or with the screen locked.
+category: music-audio
+icon: assets/images/icon.png
+developer: Swissmarley
+# Android: Replay.apk from the "replay-android-latest" release.
+# iOS: the unsigned .ipa is never hosted; add a TestFlight or App Store link to offer iOS:
+# store_links:
+#   ios: https://testflight.apple.com/join/XXXXXXXX
