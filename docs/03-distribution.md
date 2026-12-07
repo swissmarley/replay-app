@@ -14,6 +14,22 @@ The APK in the repo is refreshed whenever the app version in `app.json`
 changes, or when you run the Android workflow by hand with **Commit the APK**
 ticked. The release link always has the newest build.
 
+### Release layout
+
+Every build on the default branch publishes two Android releases:
+
+| Release | Tag | Purpose |
+|---|---|---|
+| **Numbered build** | `v<app version>.<build>`, e.g. `v1.0.0.57` | Permanent, holds `Replay-1.0.0.57.apk`. GitHub's "Latest release". This is what the [Swissmarley Store](https://swissmarley-store.vercel.app) lists as a new version |
+| **Rolling build** | `replay-android-latest` | Replaced by every build; stable download link for `Replay.apk`. Marked as a pre-release so the store ignores it |
+
+The build number is the workflow run number (also the Android `versionCode`).
+Versions compare numerically, so `1.0.0.100` is newer than `1.0.0.99`, and
+raising `version` in `app.json` (e.g. to `1.1.0`) outranks every `1.0.0.x`
+build. The newest 20 numbered releases are kept; older ones and their tags are
+deleted. `replay-ios-latest` is also a pre-release (the store never hosts iOS
+binaries).
+
 If a **Publish GitHub Release** step fails with HTTP 403 ("Resource not
 accessible by integration"), a newer commit changed a workflow file while that
 run was building. GitHub doesn't let the workflow token tag a commit whose

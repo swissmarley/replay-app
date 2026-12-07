@@ -124,23 +124,61 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          cat > "$RUNNER_TEMP/notes.md" <<EOF
-          **Replay ${{ steps.apk.outputs.version }} (build ${{ github.run_number }})** for Android, built from \`${{ steps.apk.outputs.sha }}\` on \`${{ github.ref_name }}\`.
+          VERSION="${{ steps.apk.outputs.version }}"
+          BUILD="${{ github.run_number }}"
+          # <app version>.<build>, e.g. v1.0.0.57. Numeric parts compare naturally, so every
+          # build is newer than the last, and a bumped app version (1.0.1.x) outranks 1.0.0.x.
+          VERSIONED_TAG="v${VERSION}.${BUILD}"
+          VERSIONED_APK="Replay-${VERSION}.${BUILD}.apk"
+          cp "$RUNNER_TEMP/out/Replay.apk" "$RUNNER_TEMP/out/$VERSIONED_APK"
 
-          **Install:** open this page on your Android phone, tap **Replay.apk**, allow your browser to *install unknown apps* when asked, then open the downloaded file.
+          # 1. A permanent release per build. This is the one the Swissmarley Store lists as a
+          #    new version, and GitHub's "Latest release".
+          cat > "$RUNNER_TEMP/notes.md" <<EOF
+          **Replay ${VERSION} (build ${BUILD})** for Android, built from \`${{ steps.apk.outputs.sha }}\` on \`${{ github.ref_name }}\`.
+
+          **Install:** open this page on your Android phone, tap **${VERSIONED_APK}**, allow your browser to *install unknown apps* when asked, then open the downloaded file.
 
           - Size: ${{ steps.apk.outputs.size }}, SHA-256 \`${{ steps.apk.outputs.sha256 }}\`
           - Signed with ${SIGNED_WITH}
           - Android 7.0+ (arm64-v8a, armeabi-v7a)
 
-          This release is replaced automatically by every new build. Details: [docs/03-distribution.md](https://github.com/${{ github.repository }}/blob/${{ github.sha }}/docs/03-distribution.md)
+          Details: [docs/03-distribution.md](https://github.com/${{ github.repository }}/blob/${{ github.sha }}/docs/03-distribution.md)
+          EOF
+          gh release delete "$VERSIONED_TAG" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$VERSIONED_TAG" "$RUNNER_TEMP/out/$VERSIONED_APK" \
+            --target "$GITHUB_SHA" \
+            --title "Replay ${VERSION} (build ${BUILD})" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            --latest
+
+          # 2. The rolling "latest build" release keeps the stable download link
+          #    (.../releases/download/replay-android-latest/Replay.apk). It is marked as a
+          #    pre-release so the store (and GitHub's "Latest") ignore it: its tag has no version.
+          cat > "$RUNNER_TEMP/notes-rolling.md" <<EOF
+          **Replay ${VERSION} (build ${BUILD})** for Android, built from \`${{ steps.apk.outputs.sha }}\` on \`${{ github.ref_name }}\`.
+
+          This is a rolling link that always holds the newest build as **Replay.apk**. Numbered builds (and the install instructions): [${VERSIONED_TAG}](https://github.com/${{ github.repository }}/releases/tag/${VERSIONED_TAG}).
+
+          - Size: ${{ steps.apk.outputs.size }}, SHA-256 \`${{ steps.apk.outputs.sha256 }}\`
+          - Signed with ${SIGNED_WITH}
           EOF
           gh release delete "$RELEASE_TAG" --yes --cleanup-tag 2>/dev/null || true
           gh release create "$RELEASE_TAG" "$RUNNER_TEMP/out/Replay.apk" \
             --target "$GITHUB_SHA" \
             --title "Replay for Android (latest build)" \
-            --notes-file "$RUNNER_TEMP/notes.md" \
-            --latest
+            --notes-file "$RUNNER_TEMP/notes-rolling.md" \
+            --prerelease \
+            --latest=false
+
+          # 3. Keep the newest 20 numbered releases; older ones (and their tags) are removed.
+          #    Only tags shaped like v<major>.<minor>.<patch>.<build> are touched.
+          gh release list --limit 200 --json tagName,createdAt \
+            --jq '[.[] | select(.tagName | test("^v[0-9]+[.][0-9]+[.][0-9]+[.][0-9]+$"))] | sort_by(.createdAt) | reverse | .[20:] | .[].tagName' |
+            while read -r old; do
+              echo "Removing old release $old"
+              gh release delete "$old" --yes --cleanup-tag || true
+            done
 
       - name: Commit APK to the repository
         if: github.event_name == 'workflow_dispatch' || github.ref_name == github.event.repository.default_branch

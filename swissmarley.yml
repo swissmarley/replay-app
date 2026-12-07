@@ -4,7 +4,9 @@ tagline: Save YouTube videos to playlists and keep listening in the background o
 category: music-audio
 icon: assets/images/icon.png
 developer: Swissmarley
-# Android: Replay.apk from the "replay-android-latest" release.
+# Android: Replay-<version>.<build>.apk from the numbered "v<version>.<build>" releases (every build
+# is a new store version). "replay-android-latest" and "replay-ios-latest" are rolling pre-releases
+# that the store ignores.
 # iOS: the unsigned .ipa is never hosted; add a TestFlight or App Store link to offer iOS:
 # store_links:
 #   ios: https://testflight.apple.com/join/XXXXXXXX

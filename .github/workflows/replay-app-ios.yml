@@ -106,9 +106,12 @@ jobs:
           - Size: ${{ steps.ipa.outputs.size }}, SHA-256 \`${{ steps.ipa.outputs.sha256 }}\`
           - Full guide and alternatives (TestFlight, Xcode): [docs/03-distribution.md](https://github.com/${{ github.repository }}/blob/${{ github.sha }}/docs/03-distribution.md)
           EOF
+          # A pre-release: this rolling tag carries no version, so the Swissmarley Store must not
+          # list it as one (the unsigned IPA is never hosted there anyway).
           gh release delete "$RELEASE_TAG" --yes --cleanup-tag 2>/dev/null || true
           gh release create "$RELEASE_TAG" "$RUNNER_TEMP/out/Replay-unsigned.ipa" \
             --target "$GITHUB_SHA" \
             --title "Replay for iOS (latest build, unsigned)" \
             --notes-file "$RUNNER_TEMP/notes.md" \
+            --prerelease \
             --latest=false
