@@ -25,16 +25,16 @@ buttons, HD video on Android, importing whole YouTube playlists.
 
 | Concern | Choice | Version |
 |---|---|---|
-| Framework | Expo (Continuous Native Generation, EAS Build) | SDK 57 (`expo@57.0.25`) |
-| Runtime | React Native, New Architecture, Hermes | 0.86.3 |
+| Framework | Expo (Continuous Native Generation, EAS Build) | SDK 58 (`expo@58.1.4`) |
+| Runtime | React Native, New Architecture, Hermes | 0.88.2 |
 | Language | TypeScript (strict) | 6.0 |
-| Navigation | Expo Router (Stack + JS Tabs with custom tab bar) | 57.0.23 |
-| Browser | `react-native-webview` | 13.16.1 |
-| Playback | `expo-video` (`staysActiveInBackground`, `showNowPlayingNotification`) | 57.0.5 |
+| Navigation | Expo Router (Stack + JS Tabs with custom tab bar) | 58.1.1 |
+| Browser | `react-native-webview` | 14.0.1 |
+| Playback | `expo-video` (`staysActiveInBackground`, `showNowPlayingNotification`) | 58.0.14 |
 | State | `zustand` (+ `persist`) | 5.0 |
-| Persistence | `expo-sqlite/kv-store` (sync reads, so no empty-library flash) | 57.0.3 |
-| Images | `expo-image` (disk-cached thumbnails) | 57.0.5 |
-| Tests | Jest (`jest-expo`) + jsdom for injected scripts | 29 |
+| Persistence | `expo-sqlite/kv-store` (sync reads, so no empty-library flash) | 58.0.19 |
+| Images | `expo-image` (disk-cached thumbnails) | 58.0.19 |
+| Tests | Jest (`jest-expo`) + jsdom for injected scripts | 30 |
 
 ## 3. Architecture
 

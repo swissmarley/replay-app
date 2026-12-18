@@ -11,7 +11,7 @@
 Listen to audio only (the default, which saves data and battery) or switch to
 **video**, with picture-in-picture when you leave the app.
 
-> Built with Expo SDK 57 / React Native 0.86 for **iOS and Android**. How it was
+> Built with Expo SDK 58 / React Native 0.88 for **iOS and Android**. How it was
 > designed: [docs/01-brainstorm.md](docs/01-brainstorm.md) (research and
 > options) and [docs/02-plan.md](docs/02-plan.md) (architecture and milestones).
 
@@ -70,7 +70,7 @@ Expo Go.
 
 ### Prerequisites
 
-- Node.js 20.19.4+, 22.13+ or 24.3+ (what React Native 0.86 supports) and npm
+- Node.js 22.13+, 24.3+ or 26+ (what React Native 0.88 supports) and npm
 - *Either* an [Expo account](https://expo.dev/signup) (free) to build in the
   cloud with EAS, *or* Android Studio (Android) / Xcode on a Mac (iOS) to build
   locally.

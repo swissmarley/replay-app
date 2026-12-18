@@ -42,7 +42,9 @@ function addressLabel(page: PageState): string {
  */
 export function YouTubeBrowser() {
   const insets = useSafeAreaInsets();
-  const webRef = useRef<WebView>(null);
+  // react-native-webview 14.0.1 declares `WebView<P = undefined>`, which types
+  // every prop as `never`; an explicit (empty) extra-props type restores them.
+  const webRef = useRef<WebView<object>>(null);
   const [webKey, setWebKey] = useState(0);
   const [source] = useState(() => ({ uri: useBrowserRequests.getState().consume() ?? HOME_URL }));
   const [page, setPage] = useState<PageState>({ url: source.uri, video: null });
@@ -162,7 +164,7 @@ export function YouTubeBrowser() {
         {nav.loading ? <View style={[styles.progressBar, { width: `${Math.max(progress, 0.05) * 100}%` }]} /> : null}
       </View>
 
-      <WebView
+      <WebView<object>
         key={webKey}
         ref={webRef}
         source={source}
