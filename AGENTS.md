@@ -25,10 +25,14 @@ on the lock screen. Read `docs/01-brainstorm.md` (why) and `docs/02-plan.md`
   internals). Native modules stay behind small adapters.
 - Injected WebView scripts are plain ES2017 strings, ASCII-only (use
   `String.fromCharCode` for symbols), styled via CSSOM (YouTube's CSP), and
-  tested under jsdom by running the real script source.
+  tested under jsdom by running the real script source (`*.dom.test.ts`, a
+  separate Jest project without the React Native preset; see `jest.config.js`).
 - When YouTube breaks on-device resolution, update `INNERTUBE_PROFILES` in
   `src/features/youtube/innertube.ts` against yt-dlp's `INNERTUBE_CLIENTS`
   and its PO Token Guide.
+- Stay on Expo SDK 58 or newer: iOS 27 enforces the UIScene life cycle, and
+  SDK 57 builds (no `SceneDelegate`) crash at launch there. Check that
+  `npx expo prebuild` still generates `ios/Replay/SceneDelegate.swift`.
 - Don't add custom native code casually: it can't be compiled in CI here.
   Prefer first-party Expo modules and verify with `npx expo prebuild` into a
   temp copy.

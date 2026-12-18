@@ -1,5 +1,4 @@
 /**
- * @jest-environment jsdom
  * @jest-environment-options {"url": "https://m.youtube.com/watch?v=dQw4w9WgXcQ"}
  */
 import { TextDecoder, TextEncoder } from 'util';

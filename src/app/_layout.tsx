@@ -7,7 +7,7 @@ import { colors } from '@/theme';
 
 export const unstable_settings = {
   // Deep links (e.g. /add?v=…) open on top of the tabs, so "back" works.
-  initialRouteName: '(tabs)',
+  anchor: '(tabs)',
 };
 
 const navigationTheme = {

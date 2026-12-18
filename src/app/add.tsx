@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
@@ -14,6 +14,9 @@ import { colors } from '@/theme';
  */
 export default function AddRoute() {
   const params = useLocalSearchParams<{ v?: string; url?: string; playlist?: string }>();
+  // The hook's router is usable in mount effects; the global `router` from
+  // expo-router throws until the root's first render has finished.
+  const router = useRouter();
 
   useEffect(() => {
     const videoId = parseVideoId(params.v) ?? findVideoIdInText(params.url);
